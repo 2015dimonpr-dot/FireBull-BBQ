@@ -1,17 +1,7 @@
-<!doctype html><html lang="uk"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>FireBull BBQ — BBQ на живому вогні, Чернівці (Дубівці)</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>FireBull BBQ</title>
 <script>document.documentElement.classList.add("js")</script>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="google-site-verification" content="Zoai8MrjFwdP-0vPLg0pPiwO4wvSG9mTX2XFNezMG8I" />
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://firebullbbq.com/">
-<meta property="og:url" content="https://firebullbbq.com/">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="FireBull BBQ — справжнє BBQ на живому вогні, Чернівці">
-<meta property="og:description" content="Ребро, шия, рулька, шашлик, бограч на живому вогні. Дубівці, Чернівці. Замовлення онлайн.">
-<meta name="theme-color" content="#0f0d0c">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"FireBull BBQ","url":"https://firebullbbq.com/","description":"Справжнє BBQ на живому вогні. Низькотемпературне готування, власні рецепти та маринади.","servesCuisine":"BBQ","address":{"@type":"PostalAddress","addressLocality":"Дубівці, Чернівці","addressCountry":"UA"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"11:00","closes":"21:00"},"sameAs":["https://www.instagram.com/firebull_bbq","https://www.tiktok.com/@firebull_bbq1"]}</script>
 <meta name="description" content="FireBull BBQ — справжнє BBQ на живому вогні. Дубівці, Чернівці.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1092,10 +1082,9 @@ html, body { overflow-x: clip; }
     if (f.address) need(f.address, f.address.value.trim().length > 5);
     if (bad) { msg.innerHTML = '<div class="msg err">Перевірте виділені поля: ім’я, телефон (мін. 10 цифр) та дані отримання.</div>'; var b1 = $('.bad', f); b1 && b1.focus(); return; }
     var text = orderText(f), btn = $('#send');
-    var payload = { _subject: 'Нове замовлення FireBull BBQ — ' + uah(total()), _template: 'table', _honey: f._honey.value, 'Ім’я': f.name.value, 'Телефон': f.phone.value, 'Замовлення': text };
     btn.disabled = true; btn.textContent = 'Надсилаємо…'; msg.innerHTML = '';
     var ctrl = window.AbortController ? new AbortController() : null, to = setTimeout(function () { ctrl && ctrl.abort(); }, 12000);
-    fetch('https://formsubmit.co/ajax/' + EMAIL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined })
+    fetch('/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: text }), signal: ctrl ? ctrl.signal : undefined })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') throw new Error('x'); }); })
       .then(function () {
         clearTimeout(to); state = 'done'; cart = []; save(); badge();
